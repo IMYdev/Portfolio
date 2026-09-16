@@ -1,4 +1,4 @@
-const navTiles = [...document.querySelectorAll('.nav-tile[href^="#"]')];
+const navTiles = [...document.querySelectorAll('.lecp-nav-item[href^="#"]')];
 const spy = new IntersectionObserver((entries) => {
     for (const e of entries) {
         if (!e.isIntersecting) continue;
