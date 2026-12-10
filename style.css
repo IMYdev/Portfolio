@@ -206,14 +206,14 @@ button.lecp-nav-item {
     margin-top: var(--lecp-space-4);
 }
 
+/* "On" is a word, in the secondary voice; off shows nothing. Screen readers use aria-pressed. */
 .sound-item.is-on::after {
-    content: "";
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    width: 6px;
-    height: 6px;
-    background: var(--lecp-accent);
+    content: "on";
+    font-family: var(--lecp-font-secondary);
+    font-size: calc(var(--lecp-type-caption) * var(--lecp-secondary-scale));
+    text-transform: lowercase;
+    color: var(--lecp-text-secondary);
+    line-height: 1;
 }
 
 /* ---------- Notifications ---------- */
