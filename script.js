@@ -548,6 +548,17 @@
        Boot
        ====================================================================== */
 
+    // On compact screens the rail is a fixed bar at the bottom. Reserve exactly its height
+    // so the city sits on it instead of underneath it, whatever the device does to its size.
+    const bar = rail.querySelector('.lecp-nav');
+    const fitBar = () => {
+        const fixed = getComputedStyle(bar).position === 'fixed';
+        document.documentElement.style.setProperty('--bar-h', fixed ? Math.ceil(bar.getBoundingClientRect().height) + 'px' : '0px');
+    };
+    if (window.ResizeObserver) new ResizeObserver(fitBar).observe(bar);
+    addEventListener('resize', fitBar);
+    fitBar();
+
     buildSky();
     render(parse(), true);
     booted = true;

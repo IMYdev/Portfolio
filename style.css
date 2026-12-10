@@ -234,9 +234,24 @@ button.lecp-nav-item {
         --sky-h: 88px;
     }
 
-    /* The city meets the bottom bar with no gap (bar: 44px item + 16px padding + 1px border) */
+    /* The city sits exactly on the bottom bar. --bar-h is the bar's measured height
+       (script.js), so safe areas and font sizes on real devices are accounted for. */
     .lecp-shell-content {
-        padding-bottom: calc(61px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: var(--bar-h, calc(61px + env(safe-area-inset-bottom, 0px)));
+    }
+
+    /* In the bar, "on" sits under the symbol without making the bar taller */
+    .sound-item.is-on::after {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 5px;
+        text-align: center;
+        font-size: 0.6875rem;
+    }
+
+    .sound-item.is-on .lecp-nav-item-index {
+        transform: translateY(-5px);
     }
 
     #main {
