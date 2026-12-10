@@ -3,108 +3,178 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>IMY's Portfolio</title>
     <meta name="description" content="IMY a.k.a. IMYdev — AI engineering student, video editor and game developer.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%23000%22/%3E%3Crect x=%223%22 y=%2210%22 width=%2210%22 height=%222%22 fill=%22%230078d4%22/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Tinos&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="lecp/lecp.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <a class="lecp-skip-link" href="#main">Skip to content</a>
+    <a class="lecp-skip-link" href="#view">Skip to content</a>
+
     <div class="lecp-shell">
-        <aside class="lecp-rail">
-            <a class="brand" href="#top">IMY<span class="brand-dot">.</span></a>
+        <aside class="lecp-rail" id="rail">
+            <a class="brand" href="#/" data-nav data-route="">IMY<span class="brand-dot">.</span></a>
             <nav class="lecp-nav" aria-label="Primary">
-                <a class="lecp-nav-item" href="#about">
+                <a class="lecp-nav-item" href="#/about" data-nav data-route="about">
                     <span class="lecp-nav-item-index">01</span>
                     <span class="lecp-nav-item-label">About</span>
                 </a>
-                <a class="lecp-nav-item" href="#projects">
+                <a class="lecp-nav-item" href="#/projects" data-nav data-route="projects">
                     <span class="lecp-nav-item-index">02</span>
                     <span class="lecp-nav-item-label">Projects</span>
                 </a>
-                <a class="lecp-nav-item" href="#contact">
+                <a class="lecp-nav-item" href="#/contact" data-nav data-route="contact">
                     <span class="lecp-nav-item-index">03</span>
                     <span class="lecp-nav-item-label">Contact</span>
                 </a>
+                <button class="lecp-nav-item sound-item nav-gap" type="button" data-nav data-action="sound" aria-pressed="false">
+                    <span class="lecp-nav-item-index" aria-hidden="true">&#9834;</span>
+                    <span class="lecp-nav-item-label">Sound</span>
+                </button>
+                <button class="lecp-nav-item sound-item" type="button" data-nav data-action="room" aria-pressed="false">
+                    <span class="lecp-nav-item-index" aria-hidden="true">&#8776;</span>
+                    <span class="lecp-nav-item-label">Room sound</span>
+                </button>
             </nav>
             <p class="lecp-caption" style="margin-top: auto; padding: 0 var(--lecp-space-2);">This site is a demo for my own design specification: LECP</p>
         </aside>
 
         <div class="lecp-shell-content">
-            <main id="main">
-                <section id="top" class="lecp-container hero" aria-labelledby="hero-title">
-                    <p class="lecp-eyebrow">Portfolio</p>
-                    <h1 id="hero-title" class="lecp-display">IMY</h1>
-                    <p class="lecp-body lecp-mt-4">Rhino Linux Developer.</p>
-                </section>
-
-                <section id="about" class="lecp-container section" aria-labelledby="about-title">
-                    <h2 class="lecp-section-title lecp-mb-6"><span class="section-index">01</span>About me</h2>
-                    <div class="lecp-grid">
-                        <article class="lecp-tile lecp-tile--l lecp-col-s-8">
-                            <h3 class="lecp-tile-label">Who I am</h3>
-                            <p class="lecp-body">I'm IMY, a.k.a. IMYdev: an AI Engineering major. I build software, cut videos and also research games' inner workings.</p>
-                        </article>
-                        <article class="lecp-tile lecp-col-s-4">
-                            <h3 class="lecp-tile-label">AI Engineering</h3>
-                            <p class="lecp-body">Applied machine learning systems</p>
-                            <p class="lecp-body">(not chatbots)</p>
-                        </article>
-                        <article class="lecp-tile lecp-col-s-4">
-                            <h3 class="lecp-tile-label">Game Development</h3>
-                            <p class="lecp-body">I create small game prototypes sometimes.</p>
-                        </article>
-                    </div>
-                </section>
-
-                <section id="projects" class="lecp-container section" aria-labelledby="projects-title">
-                    <h2 class="lecp-section-title lecp-mb-6"><span class="section-index">02</span>Projects</h2>
-                    <div class="lecp-grid">
-                        <a class="lecp-tile lecp-tile--l lecp-col-s-8" href="https://github.com/IMYdev" target="_blank" rel="noopener">
-                            <span class="lecp-meta">Open source</span>
-                            <h3 class="lecp-tile-label">GitHub</h3>
-                            <span class="lecp-body">Explore my open-source projects and contributions.</span>
-                            <span class="lecp-tile-arrow" aria-hidden="true">→</span>
-                        </a>
-                        <a class="lecp-tile lecp-col-s-4" href="https://www.youtube.com/@pending_faner" target="_blank" rel="noopener">
-                            <span class="lecp-meta">Video Editing</span>
-                            <h3 class="lecp-tile-label">YouTube</h3>
-                            <span class="lecp-body">I make weird stuff.</span>
-                            <span class="lecp-tile-arrow" aria-hidden="true">→</span>
-                        </a>
-                        <a class="lecp-tile lecp-col-s-4" href="https://blog.imy.com.ly" target="_blank" rel="noopener">
-                            <span class="lecp-meta">Writing</span>
-                            <h3 class="lecp-tile-label">Blog</h3>
-                            <span class="lecp-body">Notes, thoughts and posts.</span>
-                            <span class="lecp-tile-arrow" aria-hidden="true">→</span>
-                        </a>
-                    </div>
-                </section>
-
-                <section id="contact" class="lecp-container section" aria-labelledby="contact-title">
-                    <h2 class="lecp-section-title lecp-mb-6"><span class="section-index">03</span>Contact</h2>
-                    <div class="lecp-grid">
-                        <a class="lecp-tile lecp-tile--l lecp-tile--primary lecp-col-s-8" href="mailto:omranmansour096@gmail.com">
-                            <span class="lecp-meta">Email</span>
-                            <h3 class="lecp-tile-label">Send me a message</h3>
-                            <span class="lecp-body">I read everything.</span>
-                            <span class="lecp-tile-arrow" aria-hidden="true">→</span>
-                        </a>
-                    </div>
-                </section>
+            <div class="page-scroll" id="scroller">
+            <main class="lecp-container" id="main">
+                <div id="view" tabindex="-1">
+                    <noscript>
+                        <p class="lecp-body">This site moves between pages with JavaScript. Without it, you can still find me on
+                            <a href="https://github.com/IMYdev">GitHub</a>, <a href="https://www.youtube.com/@pending_faner">YouTube</a>,
+                            <a href="https://blog.imy.com.ly">the blog</a>, or by <a href="mailto:omranmansour096@gmail.com">email</a>.</p>
+                    </noscript>
+                </div>
             </main>
+            </div>
 
-            <footer class="lecp-container lecp-flex lecp-justify-between lecp-items-center site-footer">
-                <span>© 2026 IMY - Design and programming.</span>
-            </footer>
+            <!-- The city the pages live in: its own band, below the pages, never behind them. -->
+            <div class="ground">
+                <div class="sky" id="sky" aria-hidden="true"></div>
+                <footer class="lecp-container lecp-flex lecp-justify-between lecp-items-center site-footer">
+                    <span>© 2026 IMY - Design and programming.</span>
+                    <span class="lecp-caption footer-hint">arrows move · enter selects · esc returns · m mutes</span>
+                </footer>
+            </div>
         </div>
     </div>
 
+    <div class="lecp-toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+    <!-- ===================== Pages ===================== -->
+
+    <template id="page-home" data-title="IMY's Portfolio">
+        <header data-section class="hero">
+            <p class="lecp-eyebrow">Portfolio</p>
+            <h1 class="lecp-display lecp-mt-3">IMY</h1>
+            <p class="lecp-body lecp-mt-4">Rhino Linux Developer.</p>
+        </header>
+        <section data-section>
+            <div class="lecp-grid">
+                <a class="lecp-tile lecp-tile--l lecp-tile--primary lecp-col-s-8" href="#/projects" data-nav data-key="h-projects">
+                    <span class="lecp-meta">02 · start here</span>
+                    <h2 class="lecp-section-title">Projects</h2>
+                    <span class="lecp-body">Open source, videos and writing.</span>
+                    <span class="lecp-tile-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="lecp-tile lecp-tile--l lecp-col-s-4" href="#/about" data-nav data-key="h-about">
+                    <span class="lecp-meta">01</span>
+                    <h2 class="lecp-tile-label">About me</h2>
+                    <span class="lecp-body">Who I am, and what I build.</span>
+                    <span class="lecp-tile-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="lecp-tile lecp-col-s-12" href="#/contact" data-nav data-key="h-contact">
+                    <span class="lecp-meta">03</span>
+                    <h2 class="lecp-tile-label">Contact</h2>
+                    <span class="lecp-body">I read everything.</span>
+                    <span class="lecp-tile-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </template>
+
+    <template id="page-about" data-title="About · IMY">
+        <header data-section>
+            <p class="lecp-eyebrow"><a href="#/">IMY</a> / about</p>
+            <h1 class="lecp-title lecp-mt-3"><span class="section-index">01</span>About me</h1>
+        </header>
+        <section data-section>
+            <div class="lecp-grid">
+                <article class="lecp-tile lecp-tile--l lecp-col-s-8">
+                    <h2 class="lecp-tile-label">Who I am</h2>
+                    <p class="lecp-body">I'm IMY, a.k.a. IMYdev: an AI Engineering major. I build software, cut videos and also research games' inner workings.</p>
+                </article>
+                <article class="lecp-tile lecp-col-s-4">
+                    <h2 class="lecp-tile-label">AI Engineering</h2>
+                    <p class="lecp-body">Applied machine learning systems</p>
+                    <p class="lecp-body">(not chatbots)</p>
+                </article>
+                <article class="lecp-tile lecp-col-s-4">
+                    <h2 class="lecp-tile-label">Game Development</h2>
+                    <p class="lecp-body">I create small game prototypes sometimes.</p>
+                </article>
+            </div>
+        </section>
+    </template>
+
+    <template id="page-projects" data-title="Projects · IMY">
+        <header data-section>
+            <p class="lecp-eyebrow"><a href="#/">IMY</a> / projects</p>
+            <h1 class="lecp-title lecp-mt-3"><span class="section-index">02</span>Projects</h1>
+        </header>
+        <section data-section>
+            <div class="lecp-grid">
+                <a class="lecp-tile lecp-tile--l lecp-col-s-8" href="https://github.com/IMYdev" target="_blank" rel="noopener" data-nav data-key="github">
+                    <span class="lecp-meta">Open source</span>
+                    <h2 class="lecp-tile-label">GitHub</h2>
+                    <span class="lecp-body">Explore my open-source projects and contributions.</span>
+                    <span class="lecp-tile-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="lecp-tile lecp-col-s-4" href="https://www.youtube.com/@pending_faner" target="_blank" rel="noopener" data-nav data-key="youtube">
+                    <span class="lecp-meta">Video Editing</span>
+                    <h2 class="lecp-tile-label">YouTube</h2>
+                    <span class="lecp-body">I make weird stuff.</span>
+                    <span class="lecp-tile-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="lecp-tile lecp-col-s-4" href="https://blog.imy.com.ly" target="_blank" rel="noopener" data-nav data-key="blog">
+                    <span class="lecp-meta">Writing</span>
+                    <h2 class="lecp-tile-label">Blog</h2>
+                    <span class="lecp-body">Notes, thoughts and posts.</span>
+                    <span class="lecp-tile-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </template>
+
+    <template id="page-contact" data-title="Contact · IMY">
+        <header data-section>
+            <p class="lecp-eyebrow"><a href="#/">IMY</a> / contact</p>
+            <h1 class="lecp-title lecp-mt-3"><span class="section-index">03</span>Contact</h1>
+        </header>
+        <section data-section>
+            <div class="lecp-grid">
+                <a class="lecp-tile lecp-tile--l lecp-tile--primary lecp-col-s-8" href="mailto:omranmansour096@gmail.com" data-nav data-key="email">
+                    <span class="lecp-meta">Email</span>
+                    <h2 class="lecp-tile-label">Send me a message</h2>
+                    <span class="lecp-body">I read everything.</span>
+                    <span class="lecp-tile-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </template>
+
+    <script src="lecp/lecp.js"></script>
+    <script src="audio.js"></script>
     <script src="script.js"></script>
 </body>
 

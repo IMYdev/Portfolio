@@ -1,19 +1,54 @@
-.hero {
-    padding-top: 120px;
-    padding-bottom: 96px;
+:root {
+    --sky-h: 168px;
 }
 
-.section {
+/* The content column is exactly one screen tall: pages scroll above, the city sits below. */
+.lecp-shell-content {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Content softens out just before the horizon instead of being cut */
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent);
+}
+
+#main {
     padding-top: var(--lecp-space-8);
     padding-bottom: var(--lecp-space-8);
 }
 
-.site-footer {
+#view:focus {
+    outline: none;
+}
+
+[data-section] {
+    margin-bottom: var(--lecp-space-7);
+}
+
+.hero {
     padding-top: var(--lecp-space-7);
-    padding-bottom: var(--lecp-space-7);
-    border-top: 1px solid var(--lecp-line);
+}
+
+.site-footer {
+    /* The footer sits on the horizon, in front of the city */
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding-bottom: var(--lecp-space-4);
     font-size: var(--lecp-type-meta);
     color: var(--lecp-text-secondary);
+    gap: var(--lecp-space-4);
+    flex-wrap: wrap;
 }
 
 .brand {
@@ -34,18 +69,205 @@
     font-weight: 500;
 }
 
+/* ---------- The sky: a fixed rooftop panorama the pages travel along ---------- */
+
+.ground {
+    position: relative;
+    flex: none;
+    height: var(--sky-h);
+}
+
+.sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    --sky-sun: var(--lecp-accent);
+    --sky-far: #0d0d0d;
+    --sky-near: #171717;
+}
+
+.sky-layer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 100%;
+    will-change: transform;
+    /* Arrivals decelerate into place, like everything else that enters */
+    transition: transform 900ms var(--lecp-ease-enter);
+}
+
+.sky-layer svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.sky-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--lecp-accent);
+    opacity: 0.8;
+}
+
+/* A window answers each focus, then goes dark again */
+.sky .win {
+    opacity: 0;
+    transition: opacity 1600ms var(--lecp-ease-focus);
+}
+
+.sky .win.lit {
+    opacity: 1;
+    transition: none;
+}
+
+/* ---------- Focus: shown on every path to focus (keys, controller, pointer) ---------- */
+
+[data-nav] {
+    /* Enough room below that a focused tile never stops inside the fade */
+    scroll-margin: 48px 0 96px;
+}
+
+.lecp-tile:focus {
+    border-color: var(--lecp-accent);
+    background: var(--lecp-surface-hover);
+    outline: none;
+    transform: translateY(-2px);
+}
+
+.lecp-tile--primary:focus {
+    background: var(--lecp-accent-hover);
+    border-color: var(--lecp-on-accent);
+}
+
+.lecp-tile:focus .lecp-tile-arrow {
+    color: var(--lecp-accent-soft);
+    transform: translateX(4px);
+}
+
+.lecp-tile--primary:focus .lecp-tile-arrow,
+.lecp-tile--primary:hover .lecp-tile-arrow {
+    color: var(--lecp-on-accent);
+}
+
+.lecp-tile[target="_blank"]:focus .lecp-tile-arrow {
+    transform: rotate(-45deg) translateX(3px) translateY(-3px);
+}
+
+.lecp-nav-item:focus {
+    border-color: var(--lecp-accent);
+    background: var(--lecp-surface-hover);
+    outline: none;
+}
+
+/* Activate: a brief press and a pulse of light */
+.is-pressed {
+    transform: scale(0.98) !important;
+}
+
+.is-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--lecp-accent);
+    animation: ack-pulse 360ms var(--lecp-ease-exit) forwards;
+}
+
+.lecp-tile--primary.is-pulse::after {
+    background: var(--lecp-on-accent);
+}
+
+@keyframes ack-pulse {
+    from { opacity: 0.22; }
+    to { opacity: 0; }
+}
+
+/* Nowhere to go that way */
+.nudge {
+    animation: nudge 180ms var(--lecp-ease-focus);
+}
+
+@keyframes nudge {
+    40% { transform: translate(var(--nx, 0), var(--ny, 0)); }
+}
+
+/* ---------- Sound controls in the rail ---------- */
+
+button.lecp-nav-item {
+    width: 100%;
+    text-align: left;
+}
+
+.nav-gap {
+    margin-top: var(--lecp-space-4);
+}
+
+.sound-item.is-on::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+    background: var(--lecp-accent);
+}
+
+/* ---------- Notifications ---------- */
+
+.toast-icon {
+    width: 20px;
+    flex: none;
+    text-align: center;
+    font-weight: 600;
+}
+
+.toast-text {
+    font-weight: 500;
+}
+
 @media (max-width: 719px) {
-    .hero {
-        padding-top: 80px;
-        padding-bottom: 64px;
+    :root {
+        --sky-h: 88px;
     }
 
-    .section {
+    /* The city meets the bottom bar with no gap (bar: 44px item + 16px padding + 1px border) */
+    .lecp-shell-content {
+        padding-bottom: calc(61px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #main {
         padding-top: var(--lecp-space-7);
         padding-bottom: var(--lecp-space-7);
     }
 
+    .hero {
+        padding-top: var(--lecp-space-5);
+    }
+
     .site-footer {
-        padding-bottom: calc(var(--lecp-space-7) + env(safe-area-inset-bottom, 0px));
+        padding-bottom: var(--lecp-space-3);
+    }
+
+    .footer-hint {
+        display: none;
+    }
+
+    .nav-gap {
+        margin-top: 0;
+    }
+
+    button.lecp-nav-item {
+        width: auto;
+        text-align: center;
+    }
+
+
+    a.lecp-tile .lecp-body {
+        padding-right: 24px;
     }
 }
+
