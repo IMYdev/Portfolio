@@ -174,7 +174,7 @@
     if (!stored) {
         setTimeout(() => {
             const where = innerWidth < 720 ? 'the bar below' : 'the rail';
-            toast('♪', `This site can answer in sound. Turn it on from ${where}, or press M.`);
+            toast('♪', `Turn sound on from ${where}, or press M.`);
         }, 1600);
     }
 
@@ -425,7 +425,7 @@
             A.toggle(S.amb);
             save();
             paintSound();
-            if (S.amb) toast('≈', 'Room sound on. Every tile is now tuned to it.');
+            if (S.amb) toast('≈', 'Ambience on.');
         }
     };
 
